@@ -255,14 +255,27 @@ export class AppointmentService {
 
     public async procesarExcel(file: Express.Multer.File, sesionUser: User, fechaAtencion: Date){
 
+     if(!fechaAtencion){
+        throw CustomError.badRequest('Debe seleccionar una fecha de atención')
+     }   
+
+    //Obtener del objeto fechaAtención la FECHASELECCIONADA a string con sus primero 10 caracteres YYYY-MM-DD   
+    const fechaSeleccionadaUser = fechaAtencion.toString().substring(0, 10)
+
+    //Obtener Fecha actual
+    const fechaActual = this.darFormatoFecha(new Date())
+
+    // VALIDAR QUE LA FECHA SELECCIONADA NO SEA ANTERIOR AL DÍA ACTUAL
+    if(fechaSeleccionadaUser < fechaActual){
+        throw CustomError.badRequest('La fecha seleccionada no puede ser anterior al día actual')
+    }
+
     const filas = readExcel(file.buffer)
 
     let citasCreadas = 0
     let pacientesNuevos = 0
     let pacientesExistentes = 0
-    const inconsistencias: any[] = []
-    //Convertir el objeto fechaSeleccionada a string y luego escoger sus primero 10 caracteres YYYY-MM-DD   
-    const fechaSeleccionadaUser = fechaAtencion.toString().substring(0, 10)
+    const inconsistencias: any[] = []   
 
     for(const fila of filas){
 
