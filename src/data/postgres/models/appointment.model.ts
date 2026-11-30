@@ -110,6 +110,7 @@ export class Appointment extends BaseEntity{
         default: Estado_turno.No_habilitado,
         type: 'enum'
     })
+    estado_turno: Estado_turno
 
 
     
