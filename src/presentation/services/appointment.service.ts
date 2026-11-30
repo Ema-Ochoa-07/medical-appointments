@@ -166,6 +166,12 @@ export class AppointmentService {
     }
 
 
+    //******GENERACIÓN CÓDIGO DE FACTURACIÓN********** */
+    public generarCodigoFact(codigo_turno:string){        
+        return 'F-' + codigo_turno
+    }
+
+
     //******ESTANDARIZAR FORMATO DE FECHA********** */
     /** en-CA — Inglés de Canadá     Año - Mes - Día  2026-11-05
         es-CO — Español de Colombia  Día / Mes / Año  05/11/2026
@@ -232,6 +238,8 @@ export class AppointmentService {
 
         appointments.codigo_turno = await this.generarCodigoTurno( 
             appointments.especialidad, appointments.fecha_cita)
+        
+        appointments.codigo_fact = this.generarCodigoFact(appointments.codigo_turno)
 
         appointments.observacion = importAppointmentDto.observacion
 
