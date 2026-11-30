@@ -9,6 +9,22 @@ enum Estado{
     No_asistio = 'No_asistio'
 }
 
+enum Estado_fact{
+    Pendiente = 'Pendiente',
+    Llamado = 'Llamado',
+    Facturado = 'Facturado',
+    No_asistio = 'No_asistio'
+}
+
+
+
+enum Estado_turno{
+    No_habilitado = 'No_habilitado',
+    Llamado = 'Llamado',
+    Facturado = 'Facturado',
+    Atendido = 'Atendido',
+}
+
 @Entity()
 
 export class Appointment extends BaseEntity{
@@ -24,6 +40,7 @@ export class Appointment extends BaseEntity{
     })
     especialidad: string
 
+    
 
      @Column({
         nullable:false,
@@ -67,6 +84,32 @@ export class Appointment extends BaseEntity{
         type: "varchar"
     })
     codigo_turno: string 
+
+
+
+    @Column({
+        nullable: false,
+        length:50,
+        type: "varchar"
+    })
+    codigo_fact: string 
+
+
+    @Column({
+        nullable: false,
+        enum: Estado_fact,
+        default: Estado_fact.Pendiente,
+        type: 'enum'
+    })
+    estado_fact: Estado_fact
+
+
+    @Column({
+        nullable: false,
+        enum: Estado_turno,
+        default: Estado_turno.No_habilitado,
+        type: 'enum'
+    })
 
 
     
